@@ -1,6 +1,11 @@
+int redLED=8;
+float pi=3.14;
+int dit=100;
+int dah=500;
+
 void setup() {
   // put your setup code here, to run once:
-  pinMode(13, OUTPUT);
+  pinMode(redLED, OUTPUT);
 }
 
 
@@ -9,43 +14,45 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   
-  digitalWrite(13, HIGH);
-  delay(100);
-  digitalWrite(13, LOW);
-  delay(100);
-  digitalWrite(13, HIGH);
-  delay(100);
-  digitalWrite(13, LOW);
-  delay(100);
-  digitalWrite(13, HIGH);
-  delay(100);
-  digitalWrite(13, LOW);
-  delay(100);
-
-  digitalWrite(13, HIGH);
-  delay(500);
-  digitalWrite(13, LOW);
-  delay(552);
-  digitalWrite(13, HIGH);
-  delay(500);
-  digitalWrite(13, LOW);
-  delay(500);
-  digitalWrite(13, HIGH);
-  delay(500);
-  digitalWrite(13, LOW);
-  delay(500);
+  digitalWrite(redLED, HIGH);
+  delay(dit);
+  digitalWrite(redLED, LOW);
+  delay(dit);
+  digitalWrite(redLED, HIGH);
+  delay(dit);
+  digitalWrite(redLED, LOW);
+  delay(dit);
+  digitalWrite(redLED, HIGH);
+  delay(dit);
+  digitalWrite(redLED, LOW);
+  delay(dit);
 
 
-  digitalWrite(13, HIGH);
-  delay(100);
-  digitalWrite(13, LOW);
-  delay(100);
-  digitalWrite(13, HIGH);
-  delay(100);
-  digitalWrite(13, LOW);
-  delay(100);
-  digitalWrite(13, HIGH);
-  delay(100);
-  digitalWrite(13, LOW);
-  delay(100);
+
+  digitalWrite(redLED, HIGH);
+  delay(dah);
+  digitalWrite(redLED, LOW);
+  delay(dah);
+  digitalWrite(redLED, HIGH);
+  delay(dah);
+  digitalWrite(redLED, LOW);
+  delay(dah);
+  digitalWrite(redLED, HIGH);
+  delay(dah);
+  digitalWrite(redLED, LOW);
+  delay(dah);
+
+
+  digitalWrite(redLED, HIGH);
+  delay(dit);
+  digitalWrite(redLED, LOW);
+  delay(dit);
+  digitalWrite(redLED, HIGH);
+  delay(dit);
+  digitalWrite(redLED, LOW);
+  delay(dit);
+  digitalWrite(redLED, HIGH);
+  delay(dit);
+  digitalWrite(redLED, LOW);
+  delay(dit);
 }
