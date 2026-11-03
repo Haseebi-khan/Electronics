@@ -27,7 +27,7 @@
     [ "led1:C", "bb1:tn.3", "green", [ "v0" ] ],
     [ "r1:2", "bb1:6t.a", "green", [ "h0" ] ],
     [ "bb1:tn.1", "uno:GND.1", "black", [ "v0" ] ],
-    [ "bb1:6t.c", "uno:13", "green", [ "v0" ] ]
+    [ "bb1:6t.e", "uno:8", "green", [ "v0" ] ]
   ],
   "dependencies": {}
 }
