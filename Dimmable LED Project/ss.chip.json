@@ -1,0 +1,11 @@
+{
+  "name": "ss",
+  "author": "Author name",
+  "pins": [
+    "VCC",
+    "GND",
+    "IN",
+    "OUT"
+  ],
+  "controls": []
+}
