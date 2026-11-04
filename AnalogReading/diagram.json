@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 83.4, "left": 12.4, "attrs": {} },
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 85.4,
+      "left": -177.4,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 23.15,
+      "left": 220.8,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 23.15,
+      "left": 297.6,
+      "attrs": { "value": "100" }
+    }
+  ],
+  "connections": [
+    [ "bb1:tn.6", "uno:GND.1", "gold", [ "v0" ] ],
+    [ "r2:2", "bb1:tn.27", "green", [ "v0" ] ],
+    [ "r2:1", "bb1:28t.a", "green", [ "v0" ] ],
+    [ "r1:2", "bb1:28t.b", "green", [ "v0" ] ],
+    [ "r1:1", "bb1:20t.b", "green", [ "v0" ] ],
+    [ "uno:5V", "bb1:20t.c", "red", [ "v0" ] ],
+    [ "bb1:28t.c", "uno:A0", "gold", [ "v9.6", "h-409" ] ]
+  ],
+  "dependencies": {}
+}
