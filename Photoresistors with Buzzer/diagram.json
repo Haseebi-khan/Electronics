@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -195, "left": -381.2, "attrs": {} },
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -208.6,
+      "left": -621,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -365.1,
+      "left": -408.7,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -244.8,
+      "left": -336.55,
+      "rotate": 90,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -304.8,
+      "left": -286.2,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "ldr:GND", "bb1:tn.3", "black", [ "v0" ] ],
+    [ "uno:GND.3", "bb1:tn.1", "black", [ "h19.1", "v-23.2", "h39.2" ] ],
+    [ "ldr:AO", "uno:A2", "gold", [ "v0" ] ],
+    [ "r1:1", "ldr:VCC", "green", [ "h0" ] ],
+    [ "r1:2", "uno:5V", "red", [ "h-67.2", "v60.2" ] ],
+    [ "bz1:1", "bb1:tn.8", "green", [ "v0" ] ],
+    [ "bz1:2", "bb1:12t.a", "green", [ "v0" ] ],
+    [ "bb1:12t.e", "uno:13", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
