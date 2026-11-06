@@ -9,7 +9,7 @@ int lightVal; // 750v room light on and 200v off
 
 void setup() {
   Serial.begin(9600);
-  pinMode(lightPin, OUTPUT);
+  pinMode(lightPin, INPUT);
   pinMode(buzzPin, OUTPUT);
 }
 
