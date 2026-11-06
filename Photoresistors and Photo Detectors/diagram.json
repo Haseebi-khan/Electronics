@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -195, "left": -381.2, "attrs": {} },
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -214.2,
+      "left": -622.6,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -275.4,
+      "left": -232.4,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": -301.2,
+      "left": -332.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": -236.6,
+      "left": -336.85,
+      "rotate": 270,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": -301.2,
+      "left": -303.4,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": -236.6,
+      "left": -308.05,
+      "rotate": 270,
+      "attrs": { "value": "330" }
+    }
+  ],
+  "connections": [
+    [ "ldr:AO", "uno:A0", "red", [ "h-134.4", "v323.3" ] ],
+    [ "r_red:2", "led_red:A", "green", [ "v0" ] ],
+    [ "r_green:2", "led_green:A", "green", [ "v0" ] ],
+    [ "r_red:1", "bb1:6t.a", "green", [ "h0" ] ],
+    [ "bb1:6t.e", "uno:9", "green", [ "v0" ] ],
+    [ "r_green:1", "bb1:9t.a", "green", [ "h0" ] ],
+    [ "bb1:9t.e", "uno:8", "green", [ "v0" ] ],
+    [ "led_red:C", "bb1:tn.3", "green", [ "v0" ] ],
+    [ "led_green:C", "bb1:tn.5", "green", [ "v0" ] ],
+    [ "bb1:tn.1", "uno:GND.1", "black", [ "v-0.1", "h-20", "v38.1" ] ],
+    [ "ldr:VCC", "uno:5V", "red", [ "h-144", "v245.8" ] ],
+    [ "ldr:GND", "bb1:tn.8", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
