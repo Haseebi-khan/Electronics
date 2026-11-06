@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 6.6, "left": 79.6, "attrs": {} },
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -12.6,
+      "left": -142.6,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -84,
+      "left": 145.8,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [ [ "bz1:1", "uno:GND.1", "green", [ "v0" ] ], [ "bz1:2", "uno:8", "green", [ "v0" ] ] ],
+  "dependencies": {}
+}
