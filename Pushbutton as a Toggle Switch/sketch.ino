@@ -18,7 +18,7 @@ void loop() {
 
   buttonNEW = digitalRead(buttonPin);
 
-  Serial.println("Button Read: ");
+  Serial.print("Button Read: ");
   Serial.println(buttonNEW);
 
   if (buttonOLD == 0 && buttonNEW == 1)
