@@ -1,6 +1,5 @@
 int LEDpin = 8;
 int buttonPin = 9;
-int buttonRead;
 int LEDState = 0;
 int buttonOLD = 1;
 int buttonNEW;
@@ -12,11 +11,6 @@ void setup() {
   Serial.begin(9600);
   pinMode(LEDpin, OUTPUT);
   pinMode(buttonPin, INPUT);
-
-  // Small button
-  pinMode(LEDgreenpin, OUTPUT);
-  pinMode(buttonSmallPin, INPUT);
-
 }
 
 void loop() {
