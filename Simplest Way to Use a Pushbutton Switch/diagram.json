@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 165.8,
+      "left": -265.8,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 92.6,
+      "left": -9.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 170.6,
+      "left": 9.6,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "uno:2", "btn1:1.l", "gold", [ "h28.8", "v-61.7" ] ],
+    [ "btn2:1.l", "uno:3", "green", [ "h0" ] ],
+    [ "btn2:2.r", "uno:GND.2", "green", [ "h-37.6", "v42.7" ] ],
+    [ "btn1:2.r", "uno:GND.3", "green", [ "v96.2", "h-95.7" ] ]
+  ],
+  "dependencies": {}
+}
