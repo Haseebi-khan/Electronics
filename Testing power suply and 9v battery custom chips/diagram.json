@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "editor": "wokwi",
+  "parts": [
+    { "type": "chip-powersupply", "id": "chip1", "top": 385.02, "left": 206.4, "attrs": {} },
+    { "type": "chip-9vbattery", "id": "chip2", "top": 279.42, "left": 4.8, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 246, "left": -63.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 330.35,
+      "left": -86.4,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": 342, "left": 119, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 407.15,
+      "left": 124.8,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "led1:A", "chip2:VCC", "green", [ "v19.2", "h28.8", "v-19.2", "h28.8" ] ],
+    [ "r1:1", "led1:C", "green", [ "v-28.8", "h28.8", "v-9.6" ] ],
+    [ "r1:2", "chip2:GND", "green", [ "v-19.2", "h27.6", "v-19.2" ] ],
+    [ "led2:A", "chip1:VCC", "green", [ "v0" ] ],
+    [ "led2:C", "r2:1", "green", [ "v19.2", "h-38", "v9.6" ] ],
+    [ "r2:2", "chip1:GND", "green", [ "h27.6", "v-9.6" ] ]
+  ],
+  "dependencies": {}
+}

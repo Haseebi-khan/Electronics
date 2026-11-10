@@ -1,0 +1,6 @@
+{
+  "name": "9V Battery",
+  "author": "Your Name",
+  "pins": ["VCC", "GND"],
+  "controls": []
+}
