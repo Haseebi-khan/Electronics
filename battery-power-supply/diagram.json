@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Haseeb Khan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 250, "left": -360, "attrs": {} },
+    { "type": "chip-9vbattery", "id": "bat1", "top": 40, "left": -120, "attrs": { "voltage": "9" } },
+    { "type": "chip-powersupply", "id": "ps1", "top": 30, "left": 80, "attrs": {} },
+
+    { "type": "wokwi-resistor", "id": "r1", "top": 150, "left": 260, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led1", "top": 100, "left": 360, "attrs": { "color": "green", "label": "PWR" } },
+
+    { "type": "wokwi-resistor", "id": "r2", "top": 230, "left": 260, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led2", "top": 180, "left": 360, "attrs": { "color": "red", "label": "Rail A" } },
+
+    { "type": "wokwi-resistor", "id": "r3", "top": 310, "left": 260, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led3", "top": 260, "left": 360, "attrs": { "color": "yellow", "label": "Rail B" } }
+  ],
+  "connections": [
+    [ "bat1:VBAT", "ps1:VIN", "red", [] ],
+    [ "bat1:GND", "ps1:GND_IN", "black", [] ],
+
+    [ "ps1:PWR_LED", "r1:1", "green", [] ],
+    [ "r1:2", "led1:A", "green", [] ],
+    [ "led1:C", "ps1:GND", "black", [] ],
+
+    [ "ps1:RAIL_A", "r2:1", "red", [] ],
+    [ "r2:2", "led2:A", "red", [] ],
+    [ "led2:C", "ps1:GND", "black", [] ],
+
+    [ "ps1:RAIL_B", "r3:1", "orange", [] ],
+    [ "r3:2", "led3:A", "orange", [] ],
+    [ "led3:C", "ps1:GND", "black", [] ],
+
+    [ "ps1:RAIL_A", "uno:2", "red", [] ],
+    [ "ps1:RAIL_B", "uno:3", "orange", [] ],
+    [ "ps1:VMON", "uno:A0", "blue", [] ],
+    [ "ps1:GND", "uno:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

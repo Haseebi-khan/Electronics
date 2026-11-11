@@ -1,0 +1,13 @@
+# Only needed for the Wokwi extension in VS Code (not for wokwi.com)
+[wokwi]
+version = 1
+firmware = 'build/sketch.ino.hex'
+elf = 'build/sketch.ino.elf'
+
+[[chip]]
+name = '9vbattery'
+binary = '9vbattery.chip.wasm'
+
+[[chip]]
+name = 'powersupply'
+binary = 'powersupply.chip.wasm'
