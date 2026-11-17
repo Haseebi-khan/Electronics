@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "Haseeb Khan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 54.6, "left": 166, "attrs": {} },
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 50.6,
+      "left": -73.8,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-tilt-switch",
+      "id": "tilt1",
+      "top": -24,
+      "left": 176.4,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -42, "left": 243.8, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 24,
+      "left": 239.45,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -42,
+      "left": 272.6,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 28.8,
+      "left": 268.8,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "led1:A", "r1:1", "green", [] ],
+    [ "tilt1:VCC", "bb1:tp.2", "red", [ "v0" ] ],
+    [ "uno:GND.2", "bb1:tn.1", "black", [ "h28.7", "v-42.3", "h29.6" ] ],
+    [ "uno:5V", "bb1:tp.1", "red", [ "h19.1", "v-61.4", "h39.2" ] ],
+    [ "tilt1:GND", "bb1:tn.3", "black", [ "v0" ] ],
+    [ "tilt1:OUT", "uno:2", "green", [ "v0" ] ],
+    [ "r1:2", "bb1:9t.a", "green", [ "h0" ] ],
+    [ "led1:C", "bb1:tn.5", "green", [ "v0" ] ],
+    [ "bb1:9t.e", "uno:11", "green", [ "v0" ] ],
+    [ "led2:A", "r2:1", "green", [ "v0" ] ],
+    [ "r2:2", "bb1:12t.a", "green", [ "h0" ] ],
+    [ "led2:C", "bb1:tn.8", "green", [ "v0" ] ],
+    [ "bb1:12t.e", "uno:12", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
