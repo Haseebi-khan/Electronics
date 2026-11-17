@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "author": "Haseeb Khan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "ledDir1",
+      "top": -147.6,
+      "left": 119,
+      "attrs": { "color": "green", "label": "DIR1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledDir2",
+      "top": -157.2,
+      "left": 176.6,
+      "attrs": { "color": "red", "label": "DIR2" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledSpeed",
+      "top": -138,
+      "left": 243.8,
+      "attrs": { "color": "yellow", "label": "SPEED" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -60,
+      "left": 110,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -60,
+      "left": 170,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -60,
+      "left": 230,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "uno:4", "r1:2", "green", [] ],
+    [ "r1:1", "ledDir1:A", "green", [] ],
+    [ "ledDir1:C", "uno:GND.1", "black", [] ],
+    [ "uno:3", "r2:2", "orange", [] ],
+    [ "r2:1", "ledDir2:A", "orange", [] ],
+    [ "ledDir2:C", "uno:GND.1", "black", [] ],
+    [ "uno:5", "r3:2", "yellow", [] ],
+    [ "r3:1", "ledSpeed:A", "yellow", [] ],
+    [ "ledSpeed:C", "uno:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
