@@ -12,6 +12,9 @@ int motorDirection = 1;
 int buttonValNew;
 int buttonValOld = HIGH;
 
+int pPin = A2;
+int pval;
+
 int jPin = A5;
 int jval;
 
@@ -22,6 +25,7 @@ void setup() {
   Serial.begin(9600);
 
   pinMode(buttonPin, INPUT_PULLUP);
+  pinMode(pPin, INPUT);
   pinMode(jPin, INPUT);
 
   myStepper.setSpeed(motSpeed);
@@ -31,11 +35,17 @@ void setup() {
 
 void loop() {
 
+  // Read potentiometer
+  pval = analogRead(pPin);
+
   // Read joystick
   jval = analogRead(jPin);
 
-  // Convert joystick value into motor speed
-  motSpeed = map(jval, 0, 1023, 1, 15);
+  // Calculate average of both analog readings
+  int averageValue = (pval + jval) / 2;
+
+  // Convert average reading into motor speed
+  motSpeed = map(averageValue, 0, 1023, 1, 15);
 
   // Update motor speed when it changes
   if (oldMotorSpeed != motSpeed) {
@@ -62,8 +72,14 @@ void loop() {
   myStepper.step(motorDirection * 10);
 
   // Display values
-  Serial.print("Joystick: ");
+  Serial.print("Potentiometer: ");
+  Serial.print(pval);
+
+  Serial.print(" | Joystick: ");
   Serial.print(jval);
+
+  Serial.print(" | Average: ");
+  Serial.print(averageValue);
 
   Serial.print(" | Speed: ");
   Serial.print(motSpeed);

@@ -77,19 +77,16 @@
       "id": "stepper1",
       "top": 134.39,
       "left": 89.82,
-      "attrs": { "size": "8", "arrow": "red", "motorSteps": "32", "gearRatio": "64:1" },
-      "display": "steps"
-
+      "attrs": { "size": "8", "arrow": "red", "motorSteps": "32", "gearRatio": "64:1" }
     },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 133.1, "left": 9.4, "attrs": {} },
     {
-      "type": "wokwi-pushbutton",
-      "id": "btn1",
-      "top": 211.3,
-      "left": -60.9,
-      "rotate": 270,
-      "attrs": { "color": "blue" }
-    },
-    { "type": "wokwi-potentiometer", "id": "pot1", "top": 123.5, "left": -0.2, "attrs": {} }
+      "type": "wokwi-analog-joystick",
+      "id": "joystick1",
+      "top": 85.8,
+      "left": -100.2,
+      "attrs": {}
+    }
   ],
   "connections": [
     [ "ps1:PWR_LED", "rpwr:1", "green", [ "v19.2", "h118.15" ] ],
@@ -102,7 +99,6 @@
     [ "drv1:OUT2", "ledB:A", "yellow", [ "v46.19", "h96" ] ],
     [ "drv1:OUT3", "ledC:A", "pink", [ "v55.79", "h96" ] ],
     [ "drv1:OUT4", "ledD:A", "blue", [ "v65.39", "h105.6" ] ],
-    [ "btn1:1.l", "uno:2", "green", [] ],
     [ "uno:GND.3", "bb1:tn.1", "black", [ "h13.1", "v-21.2", "h29.6" ] ],
     [ "bb1:tp.1", "uno:5V", "red", [ "v0.3", "h-29.6", "v49.8" ] ],
     [ "ps1:GND", "bb1:tn.2", "black", [ "v0" ] ],
@@ -122,17 +118,20 @@
     [ "bat1:GND", "ps1:GND_IN", "black", [ "h-9.6", "v-48" ] ],
     [ "ps1:VIN", "bat1:VBAT", "red", [ "v0" ] ],
     [ "ps1:GND", "ledpwr:C", "black", [ "v0" ] ],
-    [ "bb1:tn.5", "btn1:2.l", "black", [ "v0" ] ],
     [ "drv1:VCC", "ps1:RAIL_A", "red", [ "v94.19", "h-259.2" ] ],
+    [ "bb1:tn.9", "pot1:GND", "black", [ "v0" ] ],
     [ "bat1:VBAT", "bb1:bp.3", "", [ "$bb" ] ],
     [ "bat1:GND", "bb1:bn.3", "", [ "$bb" ] ],
     [ "ps1:VIN", "bb1:3b.i", "", [ "$bb" ] ],
     [ "ps1:GND_IN", "bb1:4b.i", "", [ "$bb" ] ],
     [ "ps1:VMON", "bb1:5b.i", "", [ "$bb" ] ],
     [ "ps1:PWR_LED", "bb1:6b.i", "", [ "$bb" ] ],
-    [ "bb1:tn.9", "pot1:GND", "black", [ "v0" ] ],
-    [ "bb1:tp.10", "pot1:VCC", "red", [ "h8.8", "v-95.7" ] ],
-    [ "pot1:SIG", "uno:A5", "green", [ "v9.6", "h-115.6", "v40.7" ] ]
+    [ "uno:2", "joystick1:SEL", "green", [ "h0" ] ],
+    [ "joystick1:GND", "bb1:tn.4", "black", [ "v0" ] ],
+    [ "bb1:tp.11", "pot1:VCC", "red", [ "v0" ] ],
+    [ "pot1:SIG", "uno:A2", "green", [ "v0" ] ],
+    [ "joystick1:VCC", "bb1:tp.1", "red", [ "v0" ] ],
+    [ "joystick1:VERT", "uno:A5", "green", [ "v0" ] ]
   ],
   "dependencies": {}
 }
