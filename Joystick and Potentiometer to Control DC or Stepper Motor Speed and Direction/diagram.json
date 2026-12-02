@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "author": "Haseeb Khan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 275.4, "left": -102.8, "attrs": {} },
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 259.8,
+      "left": -327,
+      "rotate": 270,
+      "attrs": {}
+    },
+    { "type": "chip-9vbattery", "id": "bat1", "top": 452.22, "left": -43.2, "attrs": {} },
+    {
+      "type": "chip-powersupply",
+      "id": "ps1",
+      "top": 347.7,
+      "left": -99.68,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledpwr",
+      "top": 342,
+      "left": -25,
+      "attrs": { "color": "green", "label": "PWR" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rpwr",
+      "top": 406.6,
+      "left": -29.65,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "chip-uln2003",
+      "id": "drv1",
+      "top": 237.1,
+      "left": 154.92,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledA",
+      "top": 198,
+      "left": 243.8,
+      "attrs": { "color": "red", "label": "A" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledB",
+      "top": 198,
+      "left": 263,
+      "attrs": { "color": "red", "label": "B" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledC",
+      "top": 198,
+      "left": 282.2,
+      "attrs": { "color": "red", "label": "C" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledD",
+      "top": 198,
+      "left": 301.4,
+      "attrs": { "color": "red", "label": "D" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": 134.39,
+      "left": 89.82,
+      "attrs": { "size": "8", "arrow": "red", "motorSteps": "32", "gearRatio": "64:1" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 133.1, "left": 9.4, "attrs": {} },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "joystick1",
+      "top": 85.8,
+      "left": -100.2,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "ps1:PWR_LED", "rpwr:1", "green", [ "v19.2", "h118.15" ] ],
+    [ "rpwr:2", "ledpwr:A", "green", [] ],
+    [ "drv1:OUT1", "stepper1:A+", "orange", [ "v36.59", "h-67.2" ] ],
+    [ "drv1:OUT3", "stepper1:A-", "pink", [ "v55.79", "h-96" ] ],
+    [ "drv1:OUT2", "stepper1:B+", "yellow", [ "v46.19", "h-67.2" ] ],
+    [ "drv1:OUT4", "stepper1:B-", "blue", [ "v65.39", "h-76.8" ] ],
+    [ "drv1:OUT1", "ledA:A", "orange", [ "v36.59", "h76.8" ] ],
+    [ "drv1:OUT2", "ledB:A", "yellow", [ "v46.19", "h96" ] ],
+    [ "drv1:OUT3", "ledC:A", "pink", [ "v55.79", "h96" ] ],
+    [ "drv1:OUT4", "ledD:A", "blue", [ "v65.39", "h105.6" ] ],
+    [ "uno:GND.3", "bb1:tn.1", "black", [ "h13.1", "v-21.2", "h29.6" ] ],
+    [ "bb1:tp.1", "uno:5V", "red", [ "v0.3", "h-29.6", "v49.8" ] ],
+    [ "ps1:GND", "bb1:tn.2", "black", [ "v0" ] ],
+    [ "bb1:29t.e", "uno:8", "cyan", [ "v134.4", "h-451.2", "v-174.4" ] ],
+    [ "uno:9", "bb1:30t.e", "white", [ "h13.2", "v174", "h470.4" ] ],
+    [ "uno:10", "bb1:31t.e", "green", [ "h32.4", "v174.1", "h460.8" ] ],
+    [ "uno:11", "bb1:32t.e", "magenta", [ "h42", "v174.2", "h460.8" ] ],
+    [ "drv1:IN4", "bb1:32t.a", "green", [ "v0" ] ],
+    [ "drv1:IN3", "bb1:31t.a", "green", [ "v0" ] ],
+    [ "drv1:IN2", "bb1:30t.a", "green", [ "v0" ] ],
+    [ "drv1:IN1", "bb1:29t.a", "green", [ "v0" ] ],
+    [ "bb1:tn.28", "drv1:GND", "black", [ "v0" ] ],
+    [ "bb1:tn.29", "ledA:C", "black", [ "v0" ] ],
+    [ "bb1:tn.30", "ledB:C", "black", [ "h8.8", "v-57.7" ] ],
+    [ "bb1:tn.32", "ledC:C", "black", [ "v0" ] ],
+    [ "bb1:tn.33", "ledD:C", "black", [ "h8.8", "v-57.7" ] ],
+    [ "bat1:GND", "ps1:GND_IN", "black", [ "h-9.6", "v-48" ] ],
+    [ "ps1:VIN", "bat1:VBAT", "red", [ "v0" ] ],
+    [ "ps1:GND", "ledpwr:C", "black", [ "v0" ] ],
+    [ "drv1:VCC", "ps1:RAIL_A", "red", [ "v94.19", "h-259.2" ] ],
+    [ "bb1:tn.9", "pot1:GND", "black", [ "v0" ] ],
+    [ "bat1:VBAT", "bb1:bp.3", "", [ "$bb" ] ],
+    [ "bat1:GND", "bb1:bn.3", "", [ "$bb" ] ],
+    [ "ps1:VIN", "bb1:3b.i", "", [ "$bb" ] ],
+    [ "ps1:GND_IN", "bb1:4b.i", "", [ "$bb" ] ],
+    [ "ps1:VMON", "bb1:5b.i", "", [ "$bb" ] ],
+    [ "ps1:PWR_LED", "bb1:6b.i", "", [ "$bb" ] ],
+    [ "uno:2", "joystick1:SEL", "green", [ "h0" ] ],
+    [ "joystick1:GND", "bb1:tn.4", "black", [ "v0" ] ],
+    [ "bb1:tp.11", "pot1:VCC", "red", [ "v0" ] ],
+    [ "pot1:SIG", "uno:A2", "green", [ "v0" ] ],
+    [ "joystick1:VCC", "bb1:tp.1", "red", [ "v0" ] ],
+    [ "joystick1:VERT", "uno:A5", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
