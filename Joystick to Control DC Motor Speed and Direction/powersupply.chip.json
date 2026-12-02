@@ -1,0 +1,10 @@
+{
+  "name": "MB102 Power Supply",
+  "author": "Haseeb Khan",
+  "pins": ["VIN", "GND_IN", "VMON", "PWR_LED", "RAIL_A", "RAIL_B", "GND", ""],
+  "controls": [
+    { "id": "power",  "label": "Power switch (0=OFF, 1=ON)",       "type": "range", "min": 0, "max": 1, "step": 1 },
+    { "id": "rail_a", "label": "Rail A jumper (0=OFF, 1=3.3V, 2=5V)", "type": "range", "min": 0, "max": 2, "step": 1 },
+    { "id": "rail_b", "label": "Rail B jumper (0=OFF, 1=3.3V, 2=5V)", "type": "range", "min": 0, "max": 2, "step": 1 }
+  ]
+}
