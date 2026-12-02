@@ -1,0 +1,6 @@
+{
+  "name": "ULN2003 Stepper Driver",
+  "author": "Haseeb Khan",
+  "pins": ["IN1", "IN2", "IN3", "IN4", "GND", "VCC", "OUT4", "OUT3", "OUT2", "OUT1"],
+  "controls": []
+}
