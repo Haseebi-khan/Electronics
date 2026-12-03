@@ -1,0 +1,110 @@
+
+{
+  "version": 1,
+  "author": "Haseeb Khan",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 420,
+      "left": 50,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb1",
+      "top": 220,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 40,
+      "left": 54,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 260,
+      "left": 310,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnAdd",
+      "top": 330,
+      "left": 380,
+      "attrs": {
+        "color": "green",
+        "label": "+"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnSub",
+      "top": 330,
+      "left": 450,
+      "attrs": {
+        "color": "red",
+        "label": "-"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnMul",
+      "top": 390,
+      "left": 380,
+      "attrs": {
+        "color": "blue",
+        "label": "*"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnDiv",
+      "top": 390,
+      "left": 450,
+      "attrs": {
+        "color": "yellow",
+        "label": "/"
+      }
+    }
+  ],
+  "connections": [
+    ["uno:5V", "bb1:tp.10", "red", []],
+    ["uno:GND.2", "bb1:tn.10", "black", []],
+
+    ["lcd:VSS", "bb1:tn.40", "black", []],
+    ["lcd:VDD", "bb1:tp.40", "red", []],
+    ["lcd:RW", "bb1:tn.38", "black", []],
+    ["lcd:A", "bb1:tp.18", "red", []],
+    ["lcd:K", "bb1:tn.17", "black", []],
+
+    ["pot1:GND", "bb1:tn.41", "black", []],
+    ["pot1:VCC", "bb1:tp.41", "red", []],
+    ["pot1:SIG", "lcd:V0", "green", []],
+
+    ["uno:7", "lcd:RS", "green", []],
+    ["uno:8", "lcd:E", "green", []],
+    ["uno:9", "lcd:D4", "green", []],
+    ["uno:10", "lcd:D5", "green", []],
+    ["uno:11", "lcd:D6", "green", []],
+    ["uno:12", "lcd:D7", "green", []],
+
+    ["uno:2", "btnAdd:1.l", "green", []],
+    ["btnAdd:2.l", "bb1:tn.10", "black", []],
+
+    ["uno:3", "btnSub:1.l", "green", []],
+    ["btnSub:2.l", "bb1:tn.10", "black", []],
+
+    ["uno:A0", "btnMul:1.l", "green", []],
+    ["btnMul:2.l", "bb1:tn.10", "black", []],
+
+    ["uno:A1", "btnDiv:1.l", "green", []],
+    ["btnDiv:2.l", "bb1:tn.10", "black", []]
+  ],
+  "dependencies": {}
+}
