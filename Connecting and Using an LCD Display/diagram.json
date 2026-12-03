@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "Haseeb Khan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 432.6, "left": 47.4, "attrs": {} },
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 220, "left": 40, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": 61.03, "left": 54.4, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 257.9, "left": 307, "attrs": {} }
+  ],
+  "connections": [
+    [ "uno:5V", "bb1:tp.10", "red", [] ],
+    [ "uno:GND.2", "bb1:tn.10", "black", [] ],
+    [ "lcd:VSS", "bb1:tn.40", "black", [ "v28.8", "h441.2" ] ],
+    [ "lcd:VDD", "bb1:tp.40", "red", [ "v9.6", "h431.7" ] ],
+    [ "lcd:RW", "bb1:tn.38", "black", [ "v19.2", "h383.5" ] ],
+    [ "pot1:GND", "bb1:tn.41", "black", [] ],
+    [ "pot1:VCC", "bb1:tp.41", "red", [] ],
+    [ "pot1:SIG", "lcd:V0", "green", [] ],
+    [ "uno:7", "lcd:RS", "green", [] ],
+    [ "uno:8", "lcd:E", "green", [] ],
+    [ "uno:9", "lcd:D4", "green", [] ],
+    [ "uno:10", "lcd:D5", "green", [] ],
+    [ "uno:11", "lcd:D6", "green", [] ],
+    [ "uno:12", "lcd:D7", "green", [] ],
+    [ "bb1:tn.17", "lcd:K", "black", [] ],
+    [ "bb1:tp.18", "lcd:A", "red", [] ]
+  ],
+  "dependencies": {}
+}
