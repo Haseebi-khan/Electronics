@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "author": "Haseeb Khan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -99, "left": -131.6, "attrs": {} },
+    {
+      "type": "wokwi-arduino-nano",
+      "id": "nano",
+      "top": -50.8,
+      "left": -248.3,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -230.1,
+      "left": -91.8,
+      "attrs": { "humidity": "35", "temperature": "15.2" }
+    },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -255.77, "left": 54.4, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -212.5, "left": -29, "attrs": {} }
+  ],
+  "connections": [
+    [ "nano:GND.1", "bb1:tn.1", "black", [ "h0" ] ],
+    [ "nano:5V", "bb1:tp.1", "red", [ "h9.4", "v-25", "h39.2" ] ],
+    [ "lcd1:VSS", "bb1:tn.16", "black", [ "v0" ] ],
+    [ "lcd1:VDD", "bb1:tp.17", "red", [ "v0" ] ],
+    [ "lcd1:D4", "bb1:31t.a", "green", [ "v0" ] ],
+    [ "lcd1:D5", "bb1:32t.a", "green", [ "v0" ] ],
+    [ "lcd1:D6", "bb1:33t.a", "green", [ "v0" ] ],
+    [ "lcd1:D7", "bb1:34t.a", "green", [ "v0" ] ],
+    [ "dht1:GND", "bb1:tn.5", "black", [ "v0" ] ],
+    [ "lcd1:V0", "pot1:SIG", "green", [ "v19.2", "h-86.3" ] ],
+    [ "dht1:VCC", "bb1:tp.2", "red", [ "v0" ] ],
+    [ "bb1:tn.20", "lcd1:RW", "black", [ "v0" ] ],
+    [ "pot1:VCC", "bb1:tp.10", "red", [ "v0" ] ],
+    [ "pot1:GND", "bb1:tn.9", "black", [ "v0" ] ],
+    [ "lcd1:E", "bb1:26t.a", "green", [ "v0" ] ],
+    [ "bb1:tn.29", "lcd1:K", "black", [ "v0" ] ],
+    [ "bb1:tp.28", "lcd1:A", "red", [ "v0" ] ],
+    [ "dht1:SDA", "nano:2", "green", [ "v9.6", "h-134.3", "v57.6" ] ],
+    [ "bb1:26t.e", "nano:8", "green", [ "v0" ] ],
+    [ "bb1:24t.a", "lcd1:RS", "green", [ "v0" ] ],
+    [ "bb1:24t.e", "nano:7", "green", [ "v9.6", "h-307.2" ] ],
+    [ "bb1:31t.e", "nano:9", "green", [ "v0" ] ],
+    [ "bb1:32t.e", "nano:10", "green", [ "v0" ] ],
+    [ "bb1:33t.e", "nano:11", "green", [ "v0" ] ],
+    [ "bb1:34t.e", "nano:12", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
