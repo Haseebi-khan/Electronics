@@ -1,0 +1,30 @@
+{
+  "name": "VL53L0X",
+  "author": "Lint-suction monitor",
+  "pins": [
+    "VIN",
+    "GND",
+    "SCL",
+    "SDA",
+    "GPIO1",
+    "XSHUT"
+  ],
+  "controls": [
+    {
+      "id": "distance",
+      "label": "Distance to lint (mm)",
+      "type": "range",
+      "min": 0,
+      "max": 2000,
+      "step": 1
+    },
+    {
+      "id": "noise",
+      "label": "Noise (0 = off, 1 = realistic)",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    }
+  ]
+}
