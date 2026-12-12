@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Lint-suction monitor",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 48.6, "left": -125.4, "attrs": {} },
+    {
+      "type": "chip-vl53l0x",
+      "id": "tof1",
+      "top": 154.62,
+      "left": -235.2,
+      "attrs": { "distance": "58", "noise": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 3.8,
+      "left": -108.8,
+      "rotate": 270,
+      "attrs": { "color": "green", "label": "STATUS" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 23.15,
+      "left": -67.2,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "bb1:tn.1", "bb1:bn.1", "black", [] ],
+    [ "tof1:VIN", "bb1:tp.4", "orange", [] ],
+    [ "tof1:GND", "bb1:tn.4", "black", [] ],
+    [ "r1:1", "bb1:6t.c", "violet", [] ],
+    [ "r1:2", "bb1:10t.c", "violet", [] ],
+    [ "led1:A", "bb1:10t.e", "violet", [] ],
+    [ "led1:C", "bb1:tn.11", "black", [] ],
+    [ "tof1:VIN", "uno:5V", "red", [ "h-28.8", "v124.8", "h293.8" ] ],
+    [ "tof1:GND", "uno:GND.2", "black", [ "h-19.2", "v105.6", "h293.7" ] ],
+    [ "tof1:SDA", "uno:A4", "green", [ "v76.8", "h247.21" ] ],
+    [ "tof1:SCL", "uno:A5", "green", [ "h-9.6", "v86.4", "h370.1" ] ],
+    [ "uno:GND.1", "led1:C", "black", [ "v0" ] ],
+    [ "r1:1", "led1:A", "green", [ "h0" ] ],
+    [ "r1:2", "uno:13", "green", [ "h0" ] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
+}
