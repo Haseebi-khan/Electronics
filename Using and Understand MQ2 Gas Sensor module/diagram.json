@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Haseeb Khan",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-nano",
+      "id": "nano",
+      "top": -91,
+      "left": -44.7,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -195.6,
+      "left": -82.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -129.6,
+      "left": -67.75,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas1",
+      "top": -215.2,
+      "left": -6.7,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "nano:GND.1", "led1:C", "black", [ "h-48.4" ] ],
+    [ "r1:2", "nano:4", "green", [ "h0" ] ],
+    [ "gas1:VCC", "nano:5V", "red", [ "v12.5", "h-51.2" ] ],
+    [ "gas1:GND", "nano:GND.1", "black", [ "v2.9", "h-80.1" ] ],
+    [ "gas1:DOUT", "nano:8", "green", [ "v0" ] ],
+    [ "nano:A0", "gas1:AOUT", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
