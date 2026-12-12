@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Blu Flyaway1",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 419.4, "left": -131.6, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0.6, "left": 9, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 551.02, "left": -74.48, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 559.94,
+      "left": -306.97,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": 532, "left": 59.82, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -61.2,
+      "left": 109.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 182.7,
+      "left": -226.2,
+      "attrs": { "temperature": "24.9", "humidity": "44" }
+    }
+  ],
+  "connections": [
+    [ "uno:5V", "bb1:2t.a", "red", [ "v29.3", "h-121.6" ] ],
+    [ "imu1:VCC", "bb1:2t.b", "red", [ "v-19.2", "h-172.72", "v441.6" ] ],
+    [ "oled1:VCC", "bb1:2t.c", "red", [ "v0" ] ],
+    [ "oled1:GND", "uno:GND.2", "black", [ "v-192", "h332.7" ] ],
+    [ "uno:A4", "bb1:32t.a", "magenta", [ "v0" ] ],
+    [ "bb1:32t.b", "imu1:SDA", "magenta", [ "v-96", "h134.4", "v-480", "h-278.4" ] ],
+    [ "imu1:SCL", "bb1:33t.b", "green", [ "v-57.6", "h240.08", "v480" ] ],
+    [ "bb1:33t.a", "uno:A5", "green", [ "v0" ] ],
+    [ "oled1:SCL", "bb1:33t.c", "green", [ "v-48", "h57.9" ] ],
+    [ "oled1:SDA", "bb1:32t.c", "magenta", [ "v-96", "h19.27" ] ],
+    [ "imu1:GND", "uno:GND.2", "black", [ "v-182.4", "h57.68" ] ],
+    [ "pir1:VCC", "bb1:2t.e", "red", [ "h-67.2", "v-115.2" ] ],
+    [ "pir1:OUT", "uno:2", "green", [ "v9.6", "h105.46", "v-422.4", "h-259.2" ] ],
+    [ "led1:C", "uno:GND.1", "green", [ "v0" ] ],
+    [ "led1:A", "uno:13", "green", [ "v0" ] ],
+    [ "pir1:GND", "uno:GND.3", "black", [ "v0", "h66.94" ] ],
+    [ "dht1:VCC", "bb1:2t.a", "red", [ "v0" ] ],
+    [ "dht1:GND", "uno:GND.2", "black", [ "v201.6", "h297.6" ] ],
+    [ "dht1:SDA", "uno:4", "green", [ "v28.8", "h105.7", "v-268.8", "h192" ] ],
+    [ "imu1:INT", "bb1:5b.h", "", [ "$bb" ] ],
+    [ "imu1:AD0", "bb1:6b.h", "", [ "$bb" ] ],
+    [ "imu1:XCL", "bb1:7b.h", "", [ "$bb" ] ],
+    [ "imu1:XDA", "bb1:8b.h", "", [ "$bb" ] ],
+    [ "imu1:SDA", "bb1:9b.h", "", [ "$bb" ] ],
+    [ "imu1:SCL", "bb1:10b.h", "", [ "$bb" ] ],
+    [ "imu1:GND", "bb1:11b.h", "", [ "$bb" ] ],
+    [ "imu1:VCC", "bb1:12b.h", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
